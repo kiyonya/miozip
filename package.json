@@ -1,0 +1,19 @@
+{
+  "name": "miozip",
+  "version": "0.0.5",
+  "description": "Using stream to zip and unzip your zip file in Nodejs",
+  "license": "MIT",
+  "author": "kiyuu",
+  "type": "module",
+  "main": "test.ts",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "yauzl": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/archiver": "^7.0.0",
+    "@types/node": "^25.0.3",
+    "@types/yauzl": "^2.10.3",
+    "typescript": "^5.9.3"
+  }
+}

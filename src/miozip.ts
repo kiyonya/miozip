@@ -198,7 +198,6 @@ export class MZipReader {
 
 export class MZipWriter {
     public archive: archiver.Archiver
-    private outputPath?: string
     private resolvePromise?: (value: string) => void
     private rejectPromise?: (reason: any) => void
     private static readonly DEFAULT_ARCHIVER_OPTIONS: ArchiverOptions = {
@@ -244,7 +243,7 @@ export class MZipWriter {
         this.archive.append(buffer, { name: fileName })
     }
 
-    public async addString(string: string, fileName: string, encoding: BufferEncoding = 'utf-8') {
+    public async addString(string: string, fileName: string) {
         this.archive.append(string, { name: fileName })
     }
 
@@ -252,7 +251,6 @@ export class MZipWriter {
         ensureDir(path.dirname(zipPath))
 
         return new Promise<string>((resolve, reject) => {
-            this.outputPath = zipPath
             this.resolvePromise = resolve
             this.rejectPromise = reject
 
